@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="https://www.thymeleaf.org/">
+
+<head>
+    <meta charset="utf-8">
+    <title>寻找猫猫</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<div class="dowebok">
+    <div class="form sign-in">
+        <h2>欢迎回来</h2>
+        <form  id= "loginForm" action="/login.do" method="post">
+        <label>
+            <span>昵称</span>
+            <input type="text" name="username" th:if = "${errMsg != null}" th:value="${user.username}"/>
+            <input type="text" name="username" th:if = "${errMsg == null}"/>
+        </label>
+        <label>
+            <span>密码</span>
+            <input type="password" name="userpwd"/>
+            <p th:text="${errMsg}" class="err-msg"></p>
+        </label>
+        <p class="forgot-pass"><a href="javascript:">忘记密码？</a></p>
+        <button type="submit" class="submit">登 录</button>
+        <!--<button type="button" class="fb-btn">使用 <span>facebook</span> 帐号登录</button>-->
+        </form>
+    </div>
+    <div class="sub-cont">
+        <div class="img">
+            <div class="img__text m--up">
+                <h2>还未注册？</h2>
+                <p>立即注册，寻找猫猫！</p>
+            </div>
+            <div class="img__text m--in">
+                <h2>已有帐号？</h2>
+                <p>有帐号就登录吧，好久不见！</p>
+            </div>
+            <div class="img__btn">
+                <span class="m--up">注 册</span>
+                <span class="m--in">登 录</span>
+            </div>
+        </div>
+        <div class="form sign-up">
+            <h2>立即注册</h2>
+            <label>
+                <span>昵称</span>
+                <input type="text" name="username"/>
+            </label>
+            <label>
+                <span>邮箱</span>
+                <input type="email" />
+            </label>
+            <label>
+                <span>密码</span>
+                <input type="password" name="userpwd"/>
+            </label>
+            <button type="button" class="submit">注 册</button>
+            <!--<button type="button" class="fb-btn">使用 <span>facebook</span> 帐号注册</button>-->
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/script.js}"></script>
+</body>
+
+</html>

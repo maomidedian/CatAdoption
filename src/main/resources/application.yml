@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: Homework
+  thymeleaf:
+    cache: false
+    mode: MEGACYCLE5
+    encoding: utf-8
+    enable: true
+    prefix: classpath:/templates/
+    suffix: .html
+    servlet:
+      content-type: text/html
+server:
+  port:
+    8080
+Pages:
+  - HomeworkAction.do
+  - UserManagerAction.do
+  - CategoryAction.do
+UserPages: [UserManagerAction.do,UserDisplayAction.do,UserOperationAction.do]
