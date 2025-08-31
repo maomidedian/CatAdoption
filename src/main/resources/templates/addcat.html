@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>添加猫猫信息</title>
+    <link rel="stylesheet" th:href="@{/css/addcat.css}">
+</head>
+<body>
+    <div class="addcat-container">
+        <h2>添加猫猫信息</h2>
+		<h4>请确保上传的图片清晰可见，猫猫信息真实有效，以便其他用户更好地了解和联系您。</h4>
+        <form th:action="@{/addcat}" th:object="${cat}" method="post" enctype="multipart/form-data" id="addcatForm">
+            <div class="form-group">
+                <label for="catname">猫猫名字
+                  <span th:if="${#fields.hasErrors('catname')}" class="err-msg" th:errors="*{catname}"></span>
+                </label>
+                <input type="text" th:field="*{catname}" id="catname" >
+            </div>
+            <div class="form-group">
+                <label for="age">猫猫几岁啦
+                  <span th:if="${#fields.hasErrors('age')}" class="err-msg" th:errors="*{age}"></span>
+                </label>
+                <input type="text" th:field="*{age}" id="age" >
+            </div>
+            <div class="form-group">
+                <label for="place">所在地
+                  <span th:if="${#fields.hasErrors('place')}" class="err-msg" th:errors="*{place}"></span>
+                </label>
+                <input type="text" th:field="*{place}" id="place" >
+            </div>
+            <div class="form-group">
+                <label for="catimage">上传美照
+                  <span th:if="${#fields.hasErrors('catimage')}" class="err-msg" th:errors="*{catimage}"></span>
+                </label>
+                <input type="text" th:field="*{catimage}" id="catimage" >
+            </div>
+            <div class="form-group">
+                <label for="catmessage">说几句吧
+                  <span th:if="${#fields.hasErrors('catmessage')}" class="err-msg" th:errors="*{catmessage}"></span>
+                </label>
+                <textarea th:field="*{catmessage}" id="catmessage" rows="7" ></textarea>
+            </div>
+            <div class="form-group">
+                <label for="contact">如何联系呢
+                  <span th:if="${#fields.hasErrors('contact')}" class="err-msg" th:errors="*{contact}"></span>
+                </label>
+                <input type="text" th:field="*{contact}" id="contact" >
+            </div>
+            <input type="hidden" th:field="*{id}" />
+            <button type="submit" class="addcat-btn">提交</button>
+        </form>
+    </div>
+    <script th:src="@{/js/addcat.js}"></script>
+</body>
+</html>

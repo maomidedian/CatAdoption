@@ -5,11 +5,28 @@ spring:
     cache: false
     mode: MEGACYCLE5
     encoding: utf-8
-    enable: true
     prefix: classpath:/templates/
     suffix: .html
     servlet:
       content-type: text/html
+  datasource:
+    url: jdbc:postgresql://localhost:5432/homework_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+#    hikari:
+#      minimum-idle: 5
+#      maximum-pool-size: 20
+#      idle-timeout: 60000
+#      connection-timeout: 30000
+#      pool-name: HikariPool-1
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
 server:
   port:
     8080

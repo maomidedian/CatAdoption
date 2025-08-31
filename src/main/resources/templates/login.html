@@ -4,11 +4,11 @@
 <head>
     <meta charset="utf-8">
     <title>寻找猫猫</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
 </head>
 
 <body>
-<div class="dowebok">
+<div class="dowebok" th:classappend="${showSignUp} ? 's--signup' : ''">
     <div class="form sign-in">
         <h2>欢迎回来</h2>
         <form  id= "loginForm" action="/login.do" method="post">
@@ -44,25 +44,32 @@
         </div>
         <div class="form sign-up">
             <h2>立即注册</h2>
+            <form id="registerForm" action="/register" method="post" th:object="${master}">
             <label>
                 <span>昵称</span>
-                <input type="text" name="username"/>
+                <input type="text" th:field="*{username}"/>
+                <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="err-msg"></span>
+                <span th:if="${usernameError}" th:text="${usernameError}" class="err-msg"></span>
             </label>
             <label>
                 <span>邮箱</span>
-                <input type="email" />
+                <input type="email" th:field="*{email}" />
+				<span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="err-msg"></span>
             </label>
             <label>
                 <span>密码</span>
-                <input type="password" name="userpwd"/>
+                <input type="password" th:field="*{userpwd}" class="err-msg"/>
+                <span th:if="${#fields.hasErrors('userpwd')}" th:errors="*{userpwd}" class="err-msg"></span>
             </label>
-            <button type="button" class="submit">注 册</button>
+            <button type="submit" class="submit">注 册</button>
             <!--<button type="button" class="fb-btn">使用 <span>facebook</span> 帐号注册</button>-->
+            </form>
         </div>
     </div>
 </div>
+<script th:src="@{/js/login.js}"></script>
 
-<script th:src="@{/js/script.js}"></script>
+</script>
 </body>
 
 </html>

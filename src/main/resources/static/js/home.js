@@ -1,37 +1,65 @@
-    const products = [];
+document.addEventListener('DOMContentLoaded', function() {
+    var postBtn = document.getElementById('cat-post');
+    if (postBtn) {
+        postBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = '/addcat';
+        });
+    }
+});
 
-    // 模拟 30 个商品
+document.getElementById('searchBtn').addEventListener('click', function() {
+    var keyword = document.getElementById('searchInput').value.trim();
+    if (!keyword) {
+        alert('请输入搜索内容');
+        return;
+    }
+    window.location.href = '/HomeworkAction.do?keyword=' + encodeURIComponent(keyword);
+});
+
+document.getElementById('searchInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('searchBtn').click();
+    }
+});
+
+ const cats = [];
+
+
     for (let i = 1; i <= 30; i++) {
-      products.push({
+      	cats.push({
         id: i,
-        name: `商品 ${i}`,
-        image: `https://via.placeholder.com/150?text=商品+${i}`
+        name: `猫猫 ${i}`,
+        catimage: `https://via.placeholder.com/150?text=猫猫+${i}`
       });
     }
 
-    const productsPerPage = 8;
+    const catsPerPage = 8;
     let currentPage = 1;
 
-    function renderProducts(page) {
-      const start = (page - 1) * productsPerPage;
-      const end = start + productsPerPage;
-      const pageProducts = products.slice(start, end);
+    function rendercats(page) {
+      const start = (page - 1) * catsPerPage;
+      const end = start + catsPerPage;
+      const pageCats = cats.slice(start, end);
 
-      const grid = document.getElementById('productGrid');
+      const grid = document.getElementById('catGrid');
       grid.innerHTML = '';
-      pageProducts.forEach(p => {
+      pageCats.forEach(p => {
         const div = document.createElement('div');
-        div.className = 'product';
+        div.className = 'cat';
         div.innerHTML = `
-          <img src="${p.image}" alt="${p.name}">
-          <p>${p.name}</p>
+          <img src="${p.catimage}" alt="${p.catname}">
+          <p>${p.catname}</p>
+		  <p>${p.age}</p>
+		  <p>${p.place}</p>
         `;
         grid.appendChild(div);
       });
     }
 
     function renderPagination() {
-      const totalPages = Math.ceil(products.length / productsPerPage);
+      const totalPages = Math.ceil(cats.length / catsPerPage);
       const pagination = document.getElementById('pagination');
       pagination.innerHTML = '';
 

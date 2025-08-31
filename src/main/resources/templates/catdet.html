@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>猫猫详情</title>
+    <link rel="stylesheet" th:href="@{/css/catdet.css}">
+</head>
+<body>
+    <div class="catdet-container">
+        <div class="catdet-imgbox">
+            <img th:src="${cat.catimage}" alt="猫猫图片" class="catdet-img" />
+        </div>
+        <div class="catdet-info">
+            <h2 class="catdet-name" th:text="${cat.catname}"></h2>
+            <div class="catdet-meta">
+                <span th:text="'年龄：' + ${cat.age}"></span>
+                <span th:text="'地点：' + ${cat.place}"></span>
+            </div>
+            <div class="catdet-message" th:text="${cat.catmessage}"></div>
+            <div class="catdet-contact">
+                联系方式：<span id="contactText" th:text="${cat.contact}"></span>
+                <button id="copyContact">复制</button>
+            </div>
+        </div>
+    </div>
+    <script th:src="@{/js/catdet.js}"></script>
+</body>
+</html>

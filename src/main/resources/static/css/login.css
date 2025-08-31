@@ -281,7 +281,7 @@ input {
     transform: translate3d(0, 0, 0);
 }
 
-.err-msg {
+.err-msg  {
     font-size: 14px;
     color: #d4af7a;
 }

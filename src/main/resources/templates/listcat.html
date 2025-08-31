@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>我的猫猫管理</title>
+    <link rel="stylesheet" th:href="@{/css/listcat.css}">
+</head>
+<body>
+    <div class="listcat-container">
+        <h2>我的猫猫管理</h2>
+        <div class="listcat-actions">
+            <a href="/addcat" class="addcat-btn">发布新猫猫</a>
+            <a href="/HomeworkAction.do" class="back-btn" style="margin-left:10px;">返回首页</a>
+        </div>
+        <table class="cat-table">
+            <thead>
+                <tr>
+                    <th>图片</th>
+                    <th>名字</th>
+                    <th>地点</th>
+                    <th>年龄</th>
+                    <th>描述</th>
+                    <th>联系方式</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="cat : ${cats}">
+                    <td><img th:src="${cat.catimage}" alt="猫猫图片" class="cat-img-thumb"/></td>
+                    <td th:text="${cat.catname}"></td>
+                    <td th:text="${cat.place}"></td>
+                    <td th:text="${cat.age}"></td>
+                    <td class="cat-message" th:text="${cat.catmessage}"></td>
+                    <td th:text="${cat.contact}"></td>
+                    <td>
+                        <a th:href="@{'/addcat?id=' + ${cat.id}}" class="edit-btn">编辑</a>
+                        <button type="button" class="delete-btn" th:attr="data-id=${cat.id}">删除</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script th:src="@{/js/listcat.js}"></script>
+</body>
+</html>

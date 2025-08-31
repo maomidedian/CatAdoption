@@ -10,24 +10,42 @@
 <!-- 导航栏 -->
 <nav class="navbar">
     <div class="navbar-left">
+		<img th:src="${user.avatar}" alt="头像" class="avatar"/>
         <a href="/" class="navbar-brand">首页</a>
     </div>
     <div class="navbar-center">
-        <span th:text="${user.username}"></span>
-        <img th:src="${user.avatar}" alt="头像" class="avatar"/>
+        <a th:href="@{/listcat}" th:text="'你好  ' + ${user.username}" style="text-decoration:none;color:inherit;"></a>
     </div>
     <div class="navbar-right">
-        <a href="/logout">退出登录</a>
+        <a href="/mycats" class="navbar-btn" id="cat-post">发布</a>
+        <a href="/login.do" class="logout">退出登录</a>
+    </div>
+</nav>
+<!-- 副导航栏 -->
+<nav class="sub-navbar">
+    <form class="search-form" onsubmit="return false;">
+        <input type="text" id="searchInput" name="keyword" th:value="${keyword}" placeholder="搜索猫猫/地点/主人...">
+        <button type="button" id="searchBtn">搜索</button>
+    </form>
+    <div class="sub-links">
+        <a href="/guide" class="sub-link">领养指南</a>
+        <a href="/tutorial" class="sub-link">新手教程</a>
+        <a href="/help" class="sub-link">帮助与客服</a>
     </div>
 </nav>
 
-<h2>商品展示</h2>
+<h2 class="cat-slogan">快来结缘猫猫吧</h2>
 
-<div class="product-grid" id="productGrid">
-    <div class="product-item" th:each="product : ${products}">
-        <img th:src="${product.image}" alt="商品图片" class="product-img"/>
-        <div class="product-name" th:text="${product.name}"></div>
-        <div class="product-price" th:text="${product.price}"></div>
+<div class="cat-grid masonry" id="catGrid">
+    <div class="cat-item" th:each="cat : ${cats}">
+        <a th:href="@{'/cat/' + ${cat.id}}" class="cat-img-link">
+            <img th:src="${cat.catimage}" alt="猫猫图片" class="cat-img"/>
+            <div class="cat-overlay">
+                <div class="cat-name" th:text="${cat.catname}"></div>
+                <div class="cat-age" th:text="'年龄：' + ${cat.age}"></div>
+                <div class="cat-place" th:text="'地点：' + ${cat.place}"></div>
+            </div>
+        </a>
     </div>
 </div>
 
