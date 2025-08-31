@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,7 +21,7 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 
 @Controller
-public class ListCatController {
+public class CatController {
 	@Autowired
 	private CatRepository catRepository;
 
@@ -75,4 +76,11 @@ public class ListCatController {
 		mv.setViewName("redirect:/listcat");
 		return mv;
 	}
+	@GetMapping("/cat/{id}")
+	public String catDetail(@PathVariable("id") Long id, Model model) {
+		Cat cat = catRepository.findById(id).orElse(null);
+		model.addAttribute("cat", cat);
+		return "catdet";
+	}
+
 }

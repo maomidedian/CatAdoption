@@ -14,7 +14,7 @@ document.getElementById('searchBtn').addEventListener('click', function() {
         alert('请输入搜索内容');
         return;
     }
-    window.location.href = '/HomeworkAction.do?keyword=' + encodeURIComponent(keyword);
+    window.location.href = '/Home?keyword=' + encodeURIComponent(keyword);
 });
 
 document.getElementById('searchInput').addEventListener('keydown', function(e) {
