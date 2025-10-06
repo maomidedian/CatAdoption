@@ -38,7 +38,7 @@ public class LoginController {
 		mv.addObject("master", new Master());
 		return mv;
 	}
-
+	// 登录验证
 	@PostMapping("/login.do")
 	public ModelAndView login(@ModelAttribute Master user, HttpSession session) {
 		ModelAndView mv = new ModelAndView();
@@ -53,6 +53,7 @@ public class LoginController {
 		}
 		return mv;
 	}
+	// 注册页面
 	@PostMapping("/register")
 	public ModelAndView register(@Valid @ModelAttribute("master") Master master, BindingResult result, Model model,
 			HttpSession session) {
@@ -61,7 +62,7 @@ public class LoginController {
 		// 通过控制showSignUp切换注册和登录表单
 		mv.addObject("showSignUp", true);
 		if (result.hasErrors()) {
-			mv.addObject("usernameError", "请检查输入的信息是否符合要求");
+			mv.addObject("usernameError", "");
 			return mv;
 		}
 		Master dbuser = masterRepository.findByUsername(master.getUsername());
@@ -75,6 +76,7 @@ public class LoginController {
 		mv.setViewName("redirect:/Home");
 		return mv;
 	}
+	// 主页
 	@GetMapping("/Home")
 	public ModelAndView index(HttpSession session, @RequestParam(value = "keyword", required = false) String keyword) {
 		ModelAndView mv = new ModelAndView("Home");

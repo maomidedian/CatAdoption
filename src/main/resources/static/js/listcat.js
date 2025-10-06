@@ -1,4 +1,4 @@
-// listcat.js - 管理页面前端交互
+
 
 document.addEventListener('DOMContentLoaded', function() {
     // 删除按钮事件
@@ -18,5 +18,5 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
-    // 编辑按钮跳转已由a标签实现，无需JS
+    // 编辑按钮跳转由a标签实现
 });

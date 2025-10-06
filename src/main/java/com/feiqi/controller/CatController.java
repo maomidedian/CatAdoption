@@ -76,6 +76,7 @@ public class CatController {
 		mv.setViewName("redirect:/listcat");
 		return mv;
 	}
+	// 查看猫猫详情
 	@GetMapping("/cat/{id}")
 	public String catDetail(@PathVariable("id") Long id, Model model) {
 		Cat cat = catRepository.findById(id).orElse(null);

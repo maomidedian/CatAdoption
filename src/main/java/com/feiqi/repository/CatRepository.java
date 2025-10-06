@@ -11,7 +11,7 @@ import com.feiqi.entity.Cat;
 
 @Repository
 public interface CatRepository extends JpaRepository<Cat, Long> {
-	// 可根据需要添加自定义查询方法，例如：
+
 	Cat findByCatname(String catname);
 
 	List<Cat> findByUsername(String username);
